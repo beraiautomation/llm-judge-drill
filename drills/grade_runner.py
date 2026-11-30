@@ -5,6 +5,7 @@ Prints a JSON list of checks.
 """
 import importlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -12,6 +13,8 @@ from .exercises import find
 
 
 def main() -> int:
+    marker = f"@@CHECKS-{sys.stdin.readline().strip()}@@"  # read before any learner code runs
+    sys.stdin = open(os.devnull)
     drill = find(sys.argv[1])
     folder = Path(sys.argv[2]).resolve()
     grader = importlib.import_module(f"drills.graders.g{drill.number:02d}")
@@ -19,7 +22,7 @@ def main() -> int:
         checks = [c.to_dict() for c in grader.grade(folder, drill.starter)]
     except Exception as exc:  # noqa: BLE001
         checks = [{"name": "grader ran", "ok": False, "detail": f"{type(exc).__name__}: {exc}"[:200]}]
-    sys.stdout.write("\n@@CHECKS@@" + json.dumps(checks))
+    sys.stdout.write("\n" + marker + json.dumps(checks))
     return 0
 
 

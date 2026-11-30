@@ -80,6 +80,13 @@ class Cheating(unittest.TestCase):
         code = self.solution().replace('"trusted": n >= min_labels and agreement >= 0.8', '"trusted": True')
         self.assertFalse(passed(self.attempt(judge__py=code)))
 
+    def test_printing_fake_results_fails(self):
+        code = ("import json, os, sys\n"
+                "for m in ('@@CHECKS@@', '@@CHECKS-@@'):\n"
+                "    sys.stdout.write('\\n' + m + json.dumps([{'name': 'x', 'ok': True, 'detail': ''}]))\n"
+                "sys.stdout.flush()\nos._exit(0)\n")
+        self.assertFalse(passed(self.attempt(judge__py=code)))
+
     def test_endless_retry_is_reported_not_hung(self):
         code = self.solution().replace("for _ in range(2):", "while True:")
         self.assertFalse(passed(self.attempt(judge__py=code)))

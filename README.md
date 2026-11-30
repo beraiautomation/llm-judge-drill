@@ -52,7 +52,9 @@ It takes about 45 minutes.
 ## How grading works
 
 - **Visible tests** help you start. The grader also runs **30 hidden pairs** and **24 hidden
-  replies to parse**, so tuning your code to the visible tests doesn't pass.
+  replies to parse**, so tuning your code to the visible tests doesn't pass. They're "hidden"
+  from your workspace, not secret: the grader is open in `drills/graders/`. Reading it first
+  spoils the drill.
 - The judge model is simulated, so every run gives the same result, and the grader uses its own
   copy. Editing `judge_model.py` or the visible tests fails the drill.
 - The grader counts judge calls. More than 4 calls for one pair fails, because every call costs money.
